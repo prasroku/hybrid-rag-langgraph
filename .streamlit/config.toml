@@ -1,0 +1,5 @@
+[server]
+# the watcher checks every loaded module for a source path, which makes
+# transformers' lazy submodules import themselves - zoedepth then dies on a
+# missing torchvision. app.py never uses it, so just don't watch modules.
+fileWatcherType = "none"

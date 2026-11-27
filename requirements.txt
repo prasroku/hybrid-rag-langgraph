@@ -1,0 +1,8 @@
+pypdf==6.19.0
+python-dotenv==1.2.4
+supabase==2.31.0
+sentence-transformers==6.1.0
+streamlit==1.64.0
+numpy==2.4.6
+langgraph==1.2.13
+google-genai==2.26.0
