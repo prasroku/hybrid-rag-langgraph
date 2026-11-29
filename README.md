@@ -236,3 +236,25 @@ and you either blow the context window or just drown the model in noise.
 and actually tell it to stick to the context, skip that instruction and it
 happily mixes in whatever it already "knows" and quietly defeats the whole
 point of doing RAG in the first place.
+
+## PR checks
+
+Every pull request runs `.github/workflows/pr.yml`, which downloads Python
+with `actions/setup-python` and installs the pinned tools from
+`requirements-lint.txt` (black, isort, flake8, pytest) straight from PyPI.
+
+- **Lint** runs `scripts/ci/pr_lint.py`: black, isort and flake8 on the Python
+  files the PR touches, but only lines the PR adds or changes can fail it -
+  older code isn't held to the new rules until someone edits it. Problems
+  show up as inline annotations on the PR's "Files changed" tab and as a
+  table in the run summary.
+- **Unit tests** run `pytest` on the lint script itself.
+
+Settings live in `.flake8` and `pyproject.toml`. Same check locally, against
+your branch's base:
+
+```
+pip install -r requirements-lint.txt
+python scripts/ci/pr_lint.py --base-ref origin/main
+python -m pytest -q
+```
