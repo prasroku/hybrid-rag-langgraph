@@ -1,0 +1,5 @@
+# Pinned so the PR check gives the same result locally and in CI. Installed from public PyPI.
+black==26.10.1
+isort==9.0.2
+flake8==7.5.0
+pytest==9.2.0
